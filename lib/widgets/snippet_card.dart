@@ -1,66 +1,94 @@
 import 'package:flutter/material.dart';
-
+import 'package:provider/provider.dart';
 import '../models/snippet.dart';
+import '../providers/snippet_provider.dart';
 
 class SnippetCard extends StatelessWidget {
   final Snippet snippet;
-  final bool isFavorite;
   final VoidCallback onTap;
-  final VoidCallback onFavorite;
 
-  const SnippetCard({
-    super.key,
-    required this.snippet,
-    required this.isFavorite,
-    required this.onTap,
-    required this.onFavorite,
-  });
+  const SnippetCard({super.key, required this.snippet, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
+    final provider = context.watch<SnippetProvider>();
+    final isFav = provider.isFavorite(snippet.id);
+    final scheme = Theme.of(context).colorScheme;
+
     return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
-        contentPadding: const EdgeInsets.all(12),
-        leading: CircleAvatar(
-          backgroundColor: Colors.deepPurple.shade100,
-          child: const Icon(Icons.code, color: Colors.deepPurple),
-        ),
-        title: Text(
-          snippet.title,
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
-        subtitle: Padding(
-          padding: const EdgeInsets.only(top: 8),
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(snippet.description),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 6,
+              Row(
                 children: [
-                  Chip(
-                    label: Text(snippet.language),
-                    visualDensity: VisualDensity.compact,
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: scheme.primary.withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Icon(Icons.code, color: scheme.primary, size: 20),
                   ),
-                  Chip(
-                    label: Text(snippet.category),
-                    visualDensity: VisualDensity.compact,
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      snippet.title,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  IconButton(
+                    icon: Icon(
+                      isFav ? Icons.star : Icons.star_border,
+                      color: isFav ? Colors.amber : null,
+                    ),
+                    onPressed: () => provider.toggleFavorite(snippet.id),
                   ),
                 ],
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  _badge(context, snippet.language, scheme.primary),
+                  const SizedBox(width: 6),
+                  _badge(context, snippet.category, scheme.tertiary),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(
+                snippet.description,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: scheme.onSurfaceVariant),
               ),
             ],
           ),
         ),
-        trailing: IconButton(
-          icon: Icon(
-            isFavorite ? Icons.favorite : Icons.favorite_border,
-            color: isFavorite ? Colors.red : Colors.grey,
-          ),
-          onPressed: onFavorite,
-        ),
-        onTap: onTap,
+      ),
+    );
+  }
+
+  Widget _badge(BuildContext context, String text, Color color) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.15),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        text,
+        style:
+        TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w600),
       ),
     );
   }

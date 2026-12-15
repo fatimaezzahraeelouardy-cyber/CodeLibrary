@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../providers/snippet_provider.dart';
 import '../widgets/snippet_card.dart';
-import '../widgets/empty_state.dart';
 import 'snippet_detail_screen.dart';
 
 class FavoritesScreen extends StatelessWidget {
@@ -12,42 +10,36 @@ class FavoritesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<SnippetProvider>();
-    final favorites = provider.favorites;
+    final list = provider.favorites;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Mes favoris')),
-
-      body: favorites.isEmpty
-          ? const EmptyState(
-              message: 'Vous n’avez pas encore de favoris.',
-              icon: Icons.favorite_border,
-            )
+      appBar: AppBar(title: const Text('Favoris')),
+      body: list.isEmpty
+          ? const Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.star_border, size: 64, color: Colors.grey),
+            SizedBox(height: 12),
+            Text('Aucun favori pour le moment'),
+          ],
+        ),
+      )
           : ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: favorites.length,
-              itemBuilder: (context, index) {
-                final snippet = favorites[index];
-
-                return SnippetCard(
-                  snippet: snippet,
-                  isFavorite: true,
-
-                  onFavorite: () {
-                    provider.toggleFavorite(snippet.id);
-                  },
-
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            SnippetDetailScreen(snippetId: snippet.id),
-                      ),
-                    );
-                  },
-                );
-              },
+        itemCount: list.length,
+        itemBuilder: (context, i) {
+          final s = list[i];
+          return SnippetCard(
+            snippet: s,
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => SnippetDetailScreen(snippetId: s.id),
+              ),
             ),
+          );
+        },
+      ),
     );
   }
 }

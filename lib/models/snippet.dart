@@ -1,11 +1,11 @@
 class Snippet {
   final String id;
-  final String title;
-  final String language;
-  final String category;
-  final String code;
-  final String description;
-  final List<String> tags;
+  String title;
+  String language;
+  String category;
+  String code;
+  String description;
+  List<String> tags;
 
   Snippet({
     required this.id,
@@ -13,12 +13,10 @@ class Snippet {
     required this.language,
     required this.category,
     required this.code,
-    required this.description,
-    required this.tags,
-  });
+    this.description = '',
+    List<String>? tags,
+  }) : tags = tags ?? [];
 
-  // Permet de modifier certaines informations
-  // tout en conservant les autres.
   Snippet copyWith({
     String? title,
     String? language,
@@ -34,7 +32,7 @@ class Snippet {
       category: category ?? this.category,
       code: code ?? this.code,
       description: description ?? this.description,
-      tags: tags ?? this.tags,
+      tags: tags ?? List<String>.from(this.tags),
     );
   }
 }
