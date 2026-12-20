@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../models/snippet.dart';
 import '../providers/snippet_provider.dart';
 
@@ -30,7 +31,7 @@ class SnippetCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: scheme.primary.withOpacity(0.12),
+                      color: scheme.primary.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Icon(Icons.code, color: scheme.primary, size: 20),
@@ -48,6 +49,9 @@ class SnippetCard extends StatelessWidget {
                     ),
                   ),
                   IconButton(
+                    tooltip: isFav
+                        ? 'Retirer des favoris'
+                        : 'Ajouter aux favoris',
                     icon: Icon(
                       isFav ? Icons.star : Icons.star_border,
                       color: isFav ? Colors.amber : null,
@@ -57,20 +61,23 @@ class SnippetCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 10),
-              Row(
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
                 children: [
                   _badge(context, snippet.language, scheme.primary),
-                  const SizedBox(width: 6),
                   _badge(context, snippet.category, scheme.tertiary),
                 ],
               ),
-              const SizedBox(height: 10),
-              Text(
-                snippet.description,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: scheme.onSurfaceVariant),
-              ),
+              if (snippet.description.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Text(
+                  snippet.description,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: scheme.onSurfaceVariant),
+                ),
+              ],
             ],
           ),
         ),
@@ -82,13 +89,16 @@ class SnippetCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.15),
+        color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
         text,
-        style:
-        TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w600),
+        style: TextStyle(
+          color: color,
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }

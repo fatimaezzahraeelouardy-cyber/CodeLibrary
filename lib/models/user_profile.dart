@@ -1,15 +1,7 @@
 class UserProfile {
-  final String id;
-  String username;
-  String email;
-  String? photoUrl;
-  DateTime joinedAt;
+  const UserProfile({required this.username, this.email});
 
-  UserProfile({
-    required this.id,
-    required this.username,
-    required this.email,
-    this.photoUrl,
-    required this.joinedAt,
-  });
+  final String username;
+  final String? email;
+  bool get isGuest => email == null;
 }

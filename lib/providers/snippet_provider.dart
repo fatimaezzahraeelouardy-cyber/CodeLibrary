@@ -1,77 +1,130 @@
 import 'package:flutter/foundation.dart';
+
+import '../models/library_data.dart';
 import '../models/snippet.dart';
-import '../data/demo_data.dart';
 
 class SnippetProvider extends ChangeNotifier {
-  final List<Snippet> _snippets = List.from(demoSnippets);
-  final Set<String> _favoriteIds = {};
-  String _query = '';
-  final List<String> _recentlyViewed = [];
+  SnippetProvider({LibraryData? initial, this.onSave})
+    : _data = initial ?? LibraryData.demo();
 
-  List<Snippet> get snippets => List.unmodifiable(_snippets);
-  Set<String> get favoriteIds => Set.unmodifiable(_favoriteIds);
-  String get query => _query;
-  List<String> get recentlyViewed => List.unmodifiable(_recentlyViewed);
+  final Future<void> Function(String)? onSave;
+  LibraryData _data;
+  bool _disposed = false;
+  bool _saveFailed = false;
+  int _revision = 0;
 
+  List<Snippet> get snippets => List.unmodifiable(_data.snippets);
+  Set<String> get favoriteIds => Set.unmodifiable(_data.favorites);
+  List<String> get recentlyViewed => List.unmodifiable(_data.recent);
   List<Snippet> get favorites =>
-      _snippets.where((s) => _favoriteIds.contains(s.id)).toList();
+      _data.snippets.where((s) => isFavorite(s.id)).toList();
+  bool get saveFailed => _saveFailed;
 
-  List<Snippet> get filteredSnippets {
-    final q = _query.trim().toLowerCase();
-    if (q.isEmpty) return snippets;
-    return _snippets.where((s) {
-      return s.title.toLowerCase().contains(q) ||
-          s.language.toLowerCase().contains(q) ||
-          s.tags.any((t) => t.toLowerCase().contains(q));
+  List<String> get languages =>
+      _data.snippets.map((s) => s.language).toSet().toList()..sort();
+  List<String> get categories =>
+      _data.snippets.map((s) => s.category).toSet().toList()..sort();
+
+  // Le texte et les filtres appartiennent à la route de liste.
+  List<Snippet> search({
+    String query = '',
+    String? language,
+    String? category,
+  }) {
+    final q = query.trim().toLowerCase();
+    return _data.snippets.where((s) {
+      if (language != null && s.language != language) return false;
+      if (category != null && s.category != category) return false;
+      return q.isEmpty ||
+          [
+            s.title,
+            s.language,
+            s.category,
+            ...s.tags,
+          ].any((value) => value.toLowerCase().contains(q));
     }).toList();
   }
 
-  void setQuery(String value) {
-    _query = value;
-    notifyListeners();
-  }
-
   Snippet? findById(String id) {
-    for (final s in _snippets) {
+    for (final s in _data.snippets) {
       if (s.id == id) return s;
     }
     return null;
   }
 
-  void addSnippet(Snippet snippet) {
-    _snippets.add(snippet);
-    notifyListeners();
+  bool addSnippet(Snippet snippet) {
+    if (!snippet.isValid || findById(snippet.id) != null) return false;
+    _data.snippets.insert(0, snippet);
+    _changed();
+    return true;
   }
 
-  void updateSnippet(Snippet updated) {
-    final i = _snippets.indexWhere((s) => s.id == updated.id);
-    if (i != -1) {
-      _snippets[i] = updated;
+  bool updateSnippet(Snippet updated) {
+    final i = _data.snippets.indexWhere((s) => s.id == updated.id);
+    if (i == -1 || !updated.isValid) return false;
+    _data.snippets[i] = updated;
+    _changed();
+    return true;
+  }
+
+  bool deleteSnippet(String id) {
+    if (findById(id) == null) return false;
+    _data.snippets.removeWhere((s) => s.id == id);
+    _data.favorites.remove(id);
+    _data.recent.remove(id);
+    _changed();
+    return true;
+  }
+
+  bool isFavorite(String id) => _data.favorites.contains(id);
+
+  void toggleFavorite(String id) {
+    if (findById(id) == null) return;
+    if (!_data.favorites.remove(id)) _data.favorites.add(id);
+    _changed();
+  }
+
+  void recordView(String id) {
+    if (findById(id) == null || _data.recent.firstOrNull == id) return;
+    _data.recent.remove(id);
+    _data.recent.insert(0, id);
+    if (_data.recent.length > LibraryData.historyLimit) {
+      _data.recent.removeLast();
+    }
+    _changed();
+  }
+
+  String exportLibrary() => _data.encode();
+
+  void restore(LibraryData data) {
+    _data = data;
+    _changed();
+  }
+
+  void _changed() {
+    notifyListeners();
+    save();
+  }
+
+  Future<void> save() async {
+    final write = onSave;
+    if (write == null) return;
+    final revision = ++_revision;
+    var failed = false;
+    try {
+      await write(_data.encode(includeHistory: true));
+    } catch (_) {
+      failed = true;
+    }
+    if (!_disposed && revision == _revision && failed != _saveFailed) {
+      _saveFailed = failed;
       notifyListeners();
     }
   }
 
-  void deleteSnippet(String id) {
-    _snippets.removeWhere((s) => s.id == id);
-    _favoriteIds.remove(id);
-    notifyListeners();
-  }
-
-  bool isFavorite(String id) => _favoriteIds.contains(id);
-
-  void toggleFavorite(String id) {
-    if (_favoriteIds.contains(id)) {
-      _favoriteIds.remove(id);
-    } else {
-      _favoriteIds.add(id);
-    }
-    notifyListeners();
-  }
-
-  void recordView(String id) {
-    _recentlyViewed.remove(id);
-    _recentlyViewed.insert(0, id);
-    if (_recentlyViewed.length > 10) _recentlyViewed.removeLast();
-    notifyListeners();
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 }

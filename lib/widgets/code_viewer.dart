@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../utils/syntax_highlighter.dart';
 
 class CodeViewer extends StatelessWidget {
@@ -31,12 +32,15 @@ class CodeViewer extends StatelessWidget {
                 _dot(const Color(0xFFFFBD2E)),
                 _dot(const Color(0xFF27C93F)),
                 const SizedBox(width: 10),
-                Text(
-                  language,
-                  style: const TextStyle(
-                    color: Colors.white70,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
+                Expanded(
+                  child: Text(
+                    language,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Colors.white70,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
@@ -46,7 +50,9 @@ class CodeViewer extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
-              child: SelectableText.rich(SyntaxHighlighter.build(code)),
+              child: SelectableText.rich(
+                SyntaxHighlighter.build(code, language: language),
+              ),
             ),
           ),
         ],

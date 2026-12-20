@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../providers/snippet_provider.dart';
 import '../widgets/snippet_card.dart';
 import 'snippet_detail_screen.dart';
@@ -16,30 +17,25 @@ class FavoritesScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Favoris')),
       body: list.isEmpty
           ? const Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.star_border, size: 64, color: Colors.grey),
-            SizedBox(height: 12),
-            Text('Aucun favori pour le moment'),
-          ],
-        ),
-      )
-          : ListView.builder(
-        itemCount: list.length,
-        itemBuilder: (context, i) {
-          final s = list[i];
-          return SnippetCard(
-            snippet: s,
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => SnippetDetailScreen(snippetId: s.id),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.star_border, size: 64, color: Colors.grey),
+                  SizedBox(height: 12),
+                  Text('Aucun favori pour le moment'),
+                ],
               ),
+            )
+          : ListView.builder(
+              itemCount: list.length,
+              itemBuilder: (context, i) {
+                final s = list[i];
+                return SnippetCard(
+                  snippet: s,
+                  onTap: () => SnippetDetailScreen.open(context, s.id),
+                );
+              },
             ),
-          );
-        },
-      ),
     );
   }
 }
