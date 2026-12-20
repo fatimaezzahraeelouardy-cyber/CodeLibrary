@@ -4,14 +4,18 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.13.7
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.8
+  material_ui: ^1.13.0
+  hive_ce_flutter: ^2.3.0
+  hashlib: ^4.2.4
+  file_picker: ^13.6.3
   provider: ^6.1.6
-  share_plus: ^7.2.2
+  share_plus: ^13.3.1
 
 dev_dependencies:
   flutter_test:

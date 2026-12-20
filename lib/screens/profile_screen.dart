@@ -1,7 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../providers/user_provider.dart';
 import '../providers/snippet_provider.dart';
+import '../widgets/stat_card.dart';
+import 'snippet_detail_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -10,138 +13,127 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final user = context.watch<UserProvider>();
     final snippets = context.watch<SnippetProvider>();
-    final u = user.user;
-    if (u == null) return const SizedBox();
-
+    final profile = user.user;
+    if (profile == null) return const SizedBox.shrink();
+    final colors = Theme.of(context).colorScheme;
+    final name = profile.username.trim();
     return Scaffold(
       appBar: AppBar(title: const Text('Profil')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Center(
-            child: Stack(
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Center(
+              child: CircleAvatar(
+                radius: 44,
+                child: Text(
+                  name.isEmpty ? '?' : name.characters.first.toUpperCase(),
+                  style: const TextStyle(
+                    fontSize: 36,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                CircleAvatar(
-                  radius: 50,
-                  backgroundColor: const Color(0xFF00E676),
-                  child: u.photoUrl != null
-                      ? ClipOval(
-                    child: Image.network(u.photoUrl!,
-                        width: 100, height: 100, fit: BoxFit.cover),
-                  )
-                      : Text(
-                    u.username[0].toUpperCase(),
+                Flexible(
+                  child: Text(
+                    name,
+                    textAlign: TextAlign.center,
                     style: const TextStyle(
-                      fontSize: 40,
+                      fontSize: 22,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black,
                     ),
                   ),
                 ),
-                Positioned(
-                  bottom: 0,
-                  right: 0,
-                  child: CircleAvatar(
-                    backgroundColor: Colors.black,
-                    radius: 18,
-                    child: IconButton(
-                      icon: const Icon(Icons.edit,
-                          color: Colors.white, size: 18),
-                      onPressed: () => _editProfile(context, user),
-                    ),
-                  ),
+                IconButton(
+                  tooltip: 'Modifier le profil',
+                  icon: const Icon(Icons.edit_outlined),
+                  onPressed: () => _editProfile(context, user),
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: 16),
-          Center(
-            child: Text(
-              u.username,
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            Text(
+              profile.email ?? 'Session temporaire',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: colors.onSurfaceVariant),
             ),
-          ),
-          Center(
-            child: Text(u.email, style: const TextStyle(color: Colors.grey)),
-          ),
-          const SizedBox(height: 24),
-          Row(
-            children: [
-              _statBox(context, '${snippets.snippets.length}', 'Créés',
-                  Icons.code, const Color(0xFF00E676)),
-              const SizedBox(width: 10),
-              _statBox(context, '${snippets.favorites.length}', 'Favoris',
-                  Icons.star, Colors.amber),
-            ],
-          ),
-          const SizedBox(height: 24),
-          const Text('🕒 Historique des consultations',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-          const SizedBox(height: 10),
-          if (snippets.recentlyViewed.isEmpty)
-            const Padding(
-              padding: EdgeInsets.all(16),
-              child: Text('Aucun fragment consulté récemment',
-                  style: TextStyle(color: Colors.grey)),
-            )
-          else
-            ...snippets.recentlyViewed.map((id) {
-              final s = snippets.findById(id);
-              if (s == null) return const SizedBox();
-              return ListTile(
-                leading: const Icon(Icons.code, color: Color(0xFF00E676)),
-                title: Text(s.title),
-                subtitle: Text(s.language),
-                trailing: Text(s.category),
-              );
-            }),
-          const SizedBox(height: 24),
-          OutlinedButton.icon(
-            onPressed: () {
-              user.logout();
-              Navigator.pop(context);
-            },
-            icon: const Icon(Icons.logout),
-            label: const Text('Se déconnecter'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _statBox(BuildContext context, String value, String label,
-      IconData icon, Color color) {
-    return Expanded(
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: color.withOpacity(0.12),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: color.withOpacity(0.3)),
-        ),
-        child: Column(
-          children: [
-            Icon(icon, color: color),
-            const SizedBox(height: 8),
-            Text(value,
-                style: TextStyle(
-                    fontSize: 22, fontWeight: FontWeight.bold, color: color)),
-            Text(label, style: const TextStyle(fontSize: 12)),
+            const SizedBox(height: 24),
+            Row(
+              children: [
+                StatCard(
+                  value: '${snippets.snippets.length}',
+                  label: 'Fragments',
+                  icon: Icons.code,
+                  color: colors.primary,
+                ),
+                const SizedBox(width: 12),
+                StatCard(
+                  value: '${snippets.favorites.length}',
+                  label: 'Favoris',
+                  icon: Icons.star,
+                  color: Theme.of(context).brightness == Brightness.dark
+                      ? Colors.amber
+                      : const Color(0xFF855000),
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            const Text(
+              'Consultations récentes',
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            if (snippets.recentlyViewed.isEmpty)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 16),
+                child: Text('Aucun fragment consulté récemment'),
+              )
+            else
+              for (final id in snippets.recentlyViewed)
+                if (snippets.findById(id) case final item?)
+                  ListTile(
+                    leading: Icon(Icons.code, color: colors.primary),
+                    title: Text(
+                      item.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    subtitle: Text('${item.language} · ${item.category}'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => SnippetDetailScreen.open(context, id),
+                  ),
+            const SizedBox(height: 24),
+            OutlinedButton.icon(
+              onPressed: () => confirmLogout(context),
+              icon: const Icon(Icons.logout),
+              label: const Text('Se déconnecter'),
+            ),
           ],
         ),
       ),
     );
   }
 
-  void _editProfile(BuildContext context, UserProvider user) {
-    final ctrl = TextEditingController(text: user.user?.username ?? '');
-    showDialog(
+  Future<void> _editProfile(BuildContext context, UserProvider user) async {
+    var name = user.user!.username;
+    final form = GlobalKey<FormState>();
+    final result = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Modifier le profil'),
-        content: TextField(
-          controller: ctrl,
-          decoration: const InputDecoration(labelText: 'Nom d\'utilisateur'),
+        content: Form(
+          key: form,
+          child: TextFormField(
+            initialValue: name,
+            decoration: const InputDecoration(labelText: 'Nom d’utilisateur'),
+            validator: (v) =>
+                (v ?? '').trim().isEmpty ? 'Indiquez votre nom' : null,
+            onChanged: (v) => name = v,
+          ),
         ),
         actions: [
           TextButton(
@@ -150,15 +142,47 @@ class ProfileScreen extends StatelessWidget {
           ),
           FilledButton(
             onPressed: () {
-              if (ctrl.text.trim().isNotEmpty) {
-                user.updateProfile(username: ctrl.text.trim());
-              }
-              Navigator.pop(ctx);
+              if (form.currentState!.validate()) Navigator.pop(ctx, name);
             },
             child: const Text('Enregistrer'),
           ),
         ],
       ),
     );
+    if (result != null &&
+        context.mounted &&
+        !await user.rename(result) &&
+        context.mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Modification impossible')));
+    }
   }
+}
+
+Future<void> confirmLogout(BuildContext context) async {
+  final user = context.read<UserProvider>();
+  if (user.user!.isGuest || context.read<SnippetProvider>().saveFailed) {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Quitter la session ?'),
+        content: const Text(
+          'Les modifications non enregistrées seront perdues. Vous pouvez d’abord exporter vos fragments dans Paramètres.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Quitter'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+  }
+  user.logout();
 }

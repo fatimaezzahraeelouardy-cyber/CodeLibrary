@@ -2,13 +2,13 @@ import '../models/quiz_question.dart';
 
 final List<QuizQuestion> demoQuiz = [
   QuizQuestion(
-    question: 'Quel mot-clé permet de définir une variable immuable en Dart ?',
+    question: 'Quel mot-clé Dart permet une seule affectation avec une valeur connue à l’exécution ?',
     options: ['var', 'final', 'let', 'const'],
     correctIndex: 1,
     explanation: 'En Dart, "final" définit une variable assignable une seule fois à l\'exécution.',
   ),
   QuizQuestion(
-    question: 'Quelle méthode retourne la longueur d\'une List en Dart ?',
+    question: 'Quelle propriété donne la longueur d’une liste en Dart ?',
     options: ['size()', 'count', 'length', 'len'],
     correctIndex: 2,
     explanation: 'En Dart, List possède la propriété "length".',
@@ -32,10 +32,12 @@ final List<QuizQuestion> demoQuiz = [
     explanation: '=== compare valeur et type (égalité stricte).',
   ),
   QuizQuestion(
-    question: 'Quelle annotation indique un widget sans état en Flutter ?',
+    question:
+        'Quelle classe étendre pour créer un widget sans état en Flutter ?',
     options: ['StatelessWidget', 'StatefulWidget', 'Widget', 'Component'],
     correctIndex: 0,
-    explanation: 'StatelessWidget est immuable une fois construit.',
+    explanation:
+        'Un StatelessWidget décrit son interface sans objet State associé.',
   ),
   QuizQuestion(
     question: 'En SQL, quelle clause filtre les résultats groupés ?',

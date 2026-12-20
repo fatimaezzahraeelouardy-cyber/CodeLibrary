@@ -1,203 +1,91 @@
 # 📚 CodeLibrary
 
-### Application mobile de gestion et d'organisation des extraits de code
+Application Flutter de gestion d’extraits de code pour les étudiants et les développeurs.
 
-**Projet académique Flutter — ENIAD Berkane**  
-Année universitaire : 2026–2027
+**ENIAD Berkane · Projet académique GINF · Année universitaire 2026–2027**
 
----
+## Démarrage rapide
 
-## 1. Présentation du projet
+La cible de référence est Android. L’environnement de développement utilisé comprend Flutter 3.50.0 stable, Dart 3.14.0 fourni avec Flutter, le SDK Android 36 et un émulateur Pixel 8 sous Android 16. Le projet utilise Gradle 9.5.0, Android Gradle Plugin 9.3.1 et Kotlin 2.4.20.
 
-**CodeLibrary** est une application mobile développée avec Flutter et Dart. Elle permet aux étudiants et aux développeurs de centraliser, organiser et retrouver facilement leurs extraits de code réutilisables.
-
-L'application offre un espace personnel dans lequel l'utilisateur peut enregistrer des exemples de code provenant de différents langages de programmation, les classer par catégories et les retrouver rapidement grâce à la recherche et aux filtres.
-
-## 2. Objectifs du projet
-
-Les principaux objectifs de CodeLibrary sont :
-
-- Faciliter la gestion des extraits de code.
-- Organiser les codes par langage et catégorie.
-- Simplifier la recherche d'un extrait.
-- Permettre la modification et la suppression des extraits.
-- Identifier rapidement les extraits importants grâce aux favoris.
-- Copier facilement le code dans le presse-papiers.
-
-## 3. Fonctionnalités principales
-
-| Fonctionnalité | Description |
-|---|---|
-| Accueil | Présentation des statistiques et catégories |
-| Gestion des extraits | Ajouter, consulter, modifier et supprimer |
-| Recherche | Rechercher par titre, langage ou catégorie |
-| Filtres | Filtrer par langage et catégorie |
-| Favoris | Ajouter ou retirer des extraits des favoris |
-| Copie du code | Copier un extrait dans le presse-papiers |
-| Tags | Ajouter des mots-clés aux extraits |
-| Validation | Vérifier les champs obligatoires |
-
-## 4. Technologies utilisées
-
-- **Flutter** : framework de développement multiplateforme.
-- **Dart** : langage de programmation.
-- **Provider** : gestion de l'état de l'application.
-- **ChangeNotifier** : notification des changements de données.
-- **Material Design 3** : conception de l'interface utilisateur.
-
-## 5. Architecture du projet
-
-```text
-codelibrary/
-│
-├── lib/
-│   ├── main.dart
-│   │
-│   ├── models/
-│   │   ├── snippet.dart
-│   │   └── favorite.dart
-│   │
-│   ├── data/
-│   │   └── sample_snippets.dart
-│   │
-│   ├── providers/
-│   │   └── snippet_provider.dart
-│   │
-│   ├── screens/
-│   │   ├── main_screen.dart
-│   │   ├── home_screen.dart
-│   │   ├── snippets_screen.dart
-│   │   ├── favorites_screen.dart
-│   │   ├── snippet_detail_screen.dart
-│   │   └── snippet_form_screen.dart
-│   │
-│   └── widgets/
-│       ├── snippet_card.dart
-│       ├── favorite_button.dart
-│       ├── search_bar.dart
-│       ├── language_badge.dart
-│       ├── category_badge.dart
-│       ├── snippet_code_view.dart
-│       ├── copy_button.dart
-│       └── empty_state.dart
-│
-├── test/
-│   └── widget_test.dart
-│
-├── pubspec.yaml
-└── README.md
-```
-
-## 6. Gestion de l'état
-
-L'application utilise le package **Provider** pour centraliser la gestion des données.
-
-La classe `SnippetProvider` hérite de `ChangeNotifier` et assure :
-
-- La gestion de la liste des extraits.
-- L'ajout, la modification et la suppression.
-- La gestion des favoris sans doublons.
-- La recherche et le filtrage.
-- La mise à jour automatique de l'interface avec `notifyListeners()`.
-
-Les données sont actuellement conservées en mémoire pendant l'exécution de l'application.
-
-## 7. Installation et configuration
-
-### Prérequis
-
-Avant de commencer, il faut installer :
-
-- Flutter SDK.
-- Dart SDK.
-- Android Studio ou Visual Studio Code.
-- Un émulateur Android ou un appareil physique.
-
-### Étape 1 : Cloner le projet
+Installer Flutter et les outils Android, puis créer un appareil virtuel dans Android Studio ou connecter un téléphone avec le débogage USB activé. Le premier téléchargement des dépendances Flutter et Gradle nécessite une connexion Internet.
 
 ```bash
-git clone URL_DU_DEPOT
-cd codelibrary
-```
-
-Remplacer `URL_DU_DEPOT` par l'adresse réelle du dépôt Git.
-
-### Étape 2 : Installer les dépendances
-
-```bash
-flutter pub get
-```
-
-### Étape 3 : Vérifier le projet
-
-```bash
+git clone https://github.com/fatimaezzahraeelouardy-cyber/CodeLibrary.git CodeLibrary
+cd CodeLibrary
 flutter doctor
-flutter analyze
+flutter pub get
+flutter devices
 ```
 
-### Étape 4 : Exécuter l'application
+Avec un seul appareil cible, lancer `flutter run`. Si plusieurs appareils sont disponibles, utiliser l’identifiant Android affiché par `flutter devices`. La commande suivante cible `emulator-5554`.
 
 ```bash
-flutter run
+flutter run -d emulator-5554
 ```
 
-## 8. Utilisation de l'application
+Pour générer un APK de développement, exécuter `flutter build apk --debug`. Le résultat se trouve dans `build/app/outputs/flutter-apk/app-debug.apk`. Cette version est destinée aux essais. La configuration de signature de production reste à préparer avant publication.
 
-1. Ouvrir l'application CodeLibrary.
-2. Consulter les statistiques et les catégories depuis l'accueil.
-3. Accéder à la section « Extraits ».
-4. Rechercher un extrait ou appliquer un filtre.
-5. Ajouter un nouvel extrait avec son titre, son langage, sa catégorie et son code.
-6. Ouvrir un extrait pour consulter ses détails.
-7. Copier le code ou ajouter l'extrait aux favoris.
-8. Modifier ou supprimer un extrait selon les besoins.
+## Première utilisation
 
-## 9. Règles de gestion
+- **Continuer en invité** ouvre immédiatement une bibliothèque temporaire avec cinq exemples. Les changements disparaissent à la déconnexion ou à l’arrêt du processus. Exporter les fragments avant de quitter pour les conserver.
+- **Créer un compte local** demande un nom, une adresse e-mail et un mot de passe d’au moins huit caractères. Chaque nouveau compte commence avec les mêmes cinq exemples. Utiliser ensuite **Se connecter** sur le même appareil.
+- **Profil** permet de renommer le profil, de consulter les statistiques, de rouvrir les dix derniers fragments consultés et de se déconnecter.
 
-- Un extrait doit obligatoirement avoir un titre et un code.
-- Un extrait ne peut pas être ajouté deux fois avec le même identifiant.
-- Un favori ne doit pas être enregistré plusieurs fois.
-- La recherche ne distingue pas les majuscules des minuscules.
-- La suppression d'un extrait entraîne également la suppression de son favori.
-- Les extraits sont conservés uniquement pendant l'exécution actuelle de l'application.
+Les anciennes connexions simulées ne créaient aucun compte permanent. À la première utilisation de cette version, créer un compte ou choisir le mode invité.
 
-## 10. Tests et validation
+## Utiliser la bibliothèque
 
-Les fonctionnalités peuvent être vérifiées avec les commandes suivantes :
+| Écran | Actions |
+|---|---|
+| Accueil | Consulter les nombres de fragments, de favoris et de langages. Choisir un langage ou une catégorie pour ouvrir la liste filtrée. |
+| Fragments | Rechercher par titre, langage, catégorie ou tag. Combiner les listes de langage et de catégorie. Réinitialiser avec l’icône en haut à droite. |
+| Nouveau | Saisir un titre, un langage, une catégorie et le code. La description et les tags séparés par des virgules sont facultatifs. |
+| Détail | Lire le code coloré, sélectionner ou copier le texte, partager via le menu système, modifier ou supprimer après confirmation. |
+| Favoris | Ajouter ou retirer une étoile depuis une carte ou le détail. La suppression du fragment retire aussi son favori et sa référence dans l’historique. |
+| Quiz | Répondre à sept questions, lire les explications, consulter le score et recommencer. |
+| Paramètres | Changer le thème, accéder au profil, exporter ou restaurer la bibliothèque et se déconnecter. |
+
+La recherche ignore les majuscules et les espaces en début et fin de requête. Les filtres correspondent au langage et à la catégorie exacts. Ils restent propres à la liste ouverte. Un retour par **Accueil → Fragments** affiche toute la bibliothèque.
+
+Le titre, le langage, la catégorie et le code doivent contenir du texte. Les identifiants sont uniques. Les espaces et l’indentation du code sont préservés. La coloration utilise des règles simples, notamment pour les commentaires Python, SQL et Dart. Aucun code enregistré n’est exécuté.
+
+## Données et sauvegardes
+
+Les comptes sont locaux à l’installation. Hive CE conserve le profil, les fragments, les favoris et l’historique. Les mots de passe sont vérifiés avec Argon2id via `hashlib`. L’adresse sert d’identifiant local. Il n’y a ni vérification par e-mail, ni récupération de mot de passe, ni synchronisation distante. La progression du quiz et le thème sont propres à la session.
+
+La bibliothèque et ses exports JSON sont stockés en clair. Éviter d’y enregistrer des secrets. La désinstallation ou l’effacement des données de l’application peut supprimer les comptes et les bibliothèques.
+
+1. Ouvrir **Paramètres → Exporter la bibliothèque** et choisir où enregistrer `CodeLibrary.json`. Le fichier contient les fragments et les favoris. Il exclut les comptes, les mots de passe et l’historique.
+2. Pour transférer des données, ouvrir la session cible et choisir **Restaurer une sauvegarde**.
+3. Vérifier les quantités affichées. La confirmation remplace les fragments et les favoris actuels et vide l’historique. Exporter la bibliothèque actuelle avant de la remplacer. Un fichier invalide ou une annulation laisse les données en place.
+
+Le bouton **Partager** du détail transmet uniquement le titre, le langage et le code du fragment choisi.
+
+## Architecture
+
+Flutter, Dart, Material 3 et Provider structurent l’application. Le point d’entrée initialise le stockage. Un changement de session recrée la navigation et les gestionnaires des fragments, du thème et du quiz.
+
+| Emplacement | Responsabilité |
+|---|---|
+| `lib/main.dart` | Initialisation de Hive CE, injection des gestionnaires, interface en français et thèmes. |
+| `lib/data/` | Exemples de code et questions du quiz. |
+| `lib/models/` | Modèles des extraits, profils et questions. Format JSON versionné de la bibliothèque. |
+| `lib/providers/` | `UserProvider`, `SnippetProvider`, `ThemeProvider` et `QuizProvider` utilisent `ChangeNotifier`. |
+| `lib/screens/` | Connexion, accueil, liste, détail, formulaire, favoris, profil, paramètres et quiz. |
+| `lib/widgets/` | Composants réutilisables des cartes, des boutons et du lecteur de code. |
+| `lib/theme/` et `lib/utils/` | Styles clair et sombre, coloration syntaxique. |
+
+## Validation
 
 ```bash
 flutter analyze
 flutter test
+dart format --output=none --set-exit-if-changed lib test
 ```
 
-Les tests fonctionnels doivent notamment vérifier :
+- `test/library_test.dart` vérifie les règles des fragments, les filtres, les favoris, l’historique, le format de sauvegarde, la coloration et le quiz.
+- `test/session_test.dart` vérifie l’isolation des sessions, le contrôle du mot de passe et la réouverture d’une base temporaire.
+- `test/widget_test.dart` vérifie les parcours d’interface, la validation, la copie, le changement de thème et le quiz en paysage.
 
-- L'ajout d'un extrait valide.
-- Le rejet d'un extrait sans titre ou sans code.
-- La modification d'un extrait.
-- La suppression d'un extrait.
-- La recherche et le filtrage.
-- L'ajout et le retrait des favoris.
-- La copie du code.
-
-## 11. Perspectives d'amélioration
-
-Plusieurs évolutions peuvent être envisagées :
-
-- Ajouter une base de données locale avec SQLite ou Hive.
-- Ajouter la coloration syntaxique du code.
-- Permettre l'exportation des extraits.
-- Ajouter une authentification utilisateur.
-- Synchroniser les données avec un serveur distant.
-- Ajouter de nouveaux langages de programmation.
-
-## 12. Conclusion
-
-CodeLibrary est une application conçue pour simplifier l'organisation et la réutilisation des extraits de code.
-
-Ce projet permet de mettre en pratique plusieurs notions importantes du développement Flutter, notamment la conception d'interfaces, la navigation entre écrans, la gestion des formulaires et la gestion centralisée de l'état avec Provider et ChangeNotifier.
-
----
-
-**Projet académique — ENIAD Berkane**  
-**Année universitaire 2026–2027**
+Pour un contrôle manuel, ouvrir **Algorithmes** et vérifier que **Tri de liste** et **FizzBuzz** apparaissent. Choisir **Python** dans le filtre de langage doit donner zéro résultat. Réinitialiser, créer un fragment et l’ajouter aux favoris. Avec un compte local, fermer l’application et se reconnecter pour vérifier sa conservation. Tester enfin une restauration dans une session invitée afin de préserver la bibliothèque personnelle.

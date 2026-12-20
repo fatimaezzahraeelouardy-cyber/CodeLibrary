@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import '../models/quiz_question.dart';
 import '../data/quiz_data.dart';
 
@@ -17,13 +18,19 @@ class QuizProvider extends ChangeNotifier {
   QuizQuestion get currentQuestion => _questions[_current];
 
   void answer(int index) {
-    if (_selectedIndex != null) return;
+    if (_selectedIndex != null ||
+        _finished ||
+        index < 0 ||
+        index >= currentQuestion.options.length) {
+      return;
+    }
     _selectedIndex = index;
     if (index == currentQuestion.correctIndex) _score++;
     notifyListeners();
   }
 
   void next() {
+    if (_finished || _selectedIndex == null) return;
     if (_current < _questions.length - 1) {
       _current++;
       _selectedIndex = null;

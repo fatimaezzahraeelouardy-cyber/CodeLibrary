@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
 import '../providers/quiz_provider.dart';
 
 class QuizScreen extends StatelessWidget {
@@ -11,7 +12,14 @@ class QuizScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Quiz de programmation')),
-      body: quiz.finished ? _resultView(context, quiz) : _questionView(context, quiz),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          key: ValueKey((quiz.current, quiz.finished)),
+          child: quiz.finished
+              ? _resultView(context, quiz)
+              : _questionView(context, quiz),
+        ),
+      ),
     );
   }
 
@@ -28,7 +36,7 @@ class QuizScreen extends StatelessWidget {
             value: progress,
             minHeight: 8,
             borderRadius: BorderRadius.circular(8),
-            backgroundColor: Colors.grey.withOpacity(0.2),
+            backgroundColor: Colors.grey.withValues(alpha: 0.2),
           ),
           const SizedBox(height: 12),
           Text(
@@ -46,8 +54,11 @@ class QuizScreen extends StatelessWidget {
             final correct = i == q.correctIndex;
             Color? bg;
             if (quiz.selectedIndex != null) {
-              if (correct) bg = Colors.green.withOpacity(0.2);
-              else if (selected) bg = Colors.red.withOpacity(0.2);
+              if (correct) {
+                bg = Colors.green.withValues(alpha: 0.2);
+              } else if (selected) {
+                bg = Colors.red.withValues(alpha: 0.2);
+              }
             }
             return Padding(
               padding: const EdgeInsets.only(bottom: 10),
@@ -61,12 +72,12 @@ class QuizScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
                       color: quiz.selectedIndex == null
-                          ? Colors.grey.withOpacity(0.3)
+                          ? Colors.grey.withValues(alpha: 0.3)
                           : correct
                           ? Colors.green
                           : selected
                           ? Colors.red
-                          : Colors.grey.withOpacity(0.3),
+                          : Colors.grey.withValues(alpha: 0.3),
                     ),
                   ),
                   child: Row(
@@ -87,7 +98,7 @@ class QuizScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: Colors.blue.withOpacity(0.1),
+                color: Colors.blue.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
@@ -104,9 +115,11 @@ class QuizScreen extends StatelessWidget {
               child: FilledButton.icon(
                 onPressed: quiz.next,
                 icon: const Icon(Icons.arrow_forward),
-                label: Text(quiz.current < quiz.questions.length - 1
-                    ? 'Question suivante'
-                    : 'Voir le résultat'),
+                label: Text(
+                  quiz.current < quiz.questions.length - 1
+                      ? 'Question suivante'
+                      : 'Voir le résultat',
+                ),
               ),
             ),
           ],
