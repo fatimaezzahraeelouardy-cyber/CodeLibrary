@@ -4,7 +4,6 @@ import 'theme/app_theme.dart';
 import 'providers/snippet_provider.dart';
 import 'providers/theme_provider.dart';
 import 'providers/user_provider.dart';
-import 'providers/quiz_provider.dart';
 import 'screens/auth_screen.dart';
 import 'screens/home_screen.dart';
 
@@ -15,7 +14,6 @@ void main() {
         ChangeNotifierProvider(create: (_) => SnippetProvider()),
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => UserProvider()),
-        ChangeNotifierProvider(create: (_) => QuizProvider()),
       ],
       child: const CodeLibraryApp(),
     ),

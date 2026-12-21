@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/theme_provider.dart';
 import '../providers/user_provider.dart';
+import '../providers/snippet_provider.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -10,11 +11,13 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = context.watch<ThemeProvider>();
     final user = context.watch<UserProvider>();
+    final snippets = context.read<SnippetProvider>();
 
     return Scaffold(
       appBar: AppBar(title: const Text('Paramètres')),
       body: ListView(
         children: [
+          _section('Apparence'),
           SwitchListTile(
             title: const Text('Thème sombre'),
             subtitle: const Text('Basculer entre clair et sombre'),
@@ -25,6 +28,27 @@ class SettingsScreen extends StatelessWidget {
             onChanged: (_) => theme.toggle(),
           ),
           const Divider(),
+          _section('Données'),
+          ListTile(
+            leading: const Icon(Icons.file_download_outlined,
+                color: Color(0xFF00B0FF)),
+            title: const Text('Importer des fragments'),
+            subtitle: const Text('Depuis un fichier .txt'),
+            onTap: () async {
+              final count = await snippets.importFromFile();
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(count == 0
+                        ? 'Aucun fragment importé'
+                        : '$count fragment(s) importé(s)'),
+                  ),
+                );
+              }
+            },
+          ),
+          const Divider(),
+          _section('Compte'),
           ListTile(
             leading: const Icon(Icons.person),
             title: const Text('Compte'),
@@ -54,4 +78,17 @@ class SettingsScreen extends StatelessWidget {
       ),
     );
   }
+
+  Widget _section(String title) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+    child: Text(
+      title,
+      style: const TextStyle(
+        fontSize: 13,
+        fontWeight: FontWeight.bold,
+        color: Colors.grey,
+        letterSpacing: 1.2,
+      ),
+    ),
+  );
 }

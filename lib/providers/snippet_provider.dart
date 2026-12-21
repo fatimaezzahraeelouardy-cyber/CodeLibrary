@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import '../models/snippet.dart';
 import '../data/demo_data.dart';
+import '../utils/file_service.dart';
 
 class SnippetProvider extends ChangeNotifier {
   final List<Snippet> _snippets = List.from(demoSnippets);
@@ -73,5 +74,19 @@ class SnippetProvider extends ChangeNotifier {
     _recentlyViewed.insert(0, id);
     if (_recentlyViewed.length > 10) _recentlyViewed.removeLast();
     notifyListeners();
+  }
+
+  Future<int> importFromFile() async {
+    final imported = await FileService.importFromTxt();
+    if (imported == null || imported.isEmpty) return 0;
+    int added = 0;
+    for (final s in imported) {
+      if (!_snippets.any((e) => e.title == s.title && e.code == s.code)) {
+        _snippets.add(s);
+        added++;
+      }
+    }
+    notifyListeners();
+    return added;
   }
 }

@@ -18,6 +18,7 @@ class FavoritesScreen extends StatelessWidget {
           ? const Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.star_border, size: 64, color: Colors.grey),
             SizedBox(height: 12),
@@ -31,12 +32,15 @@ class FavoritesScreen extends StatelessWidget {
           final s = list[i];
           return SnippetCard(
             snippet: s,
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => SnippetDetailScreen(snippetId: s.id),
-              ),
-            ),
+            onTap: () {
+              provider.recordView(s.id);
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => SnippetDetailScreen(snippetId: s.id),
+                ),
+              );
+            },
           );
         },
       ),

@@ -58,9 +58,6 @@ class _SnippetListScreenState extends State<SnippetListScreen> {
                   },
                 )
                     : null,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
               ),
               onChanged: provider.setQuery,
             ),
@@ -70,6 +67,7 @@ class _SnippetListScreenState extends State<SnippetListScreen> {
                 ? Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   const Icon(Icons.search_off,
                       size: 64, color: Colors.grey),

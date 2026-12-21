@@ -21,20 +21,36 @@ class ProfileScreen extends StatelessWidget {
           Center(
             child: Stack(
               children: [
-                CircleAvatar(
-                  radius: 50,
-                  backgroundColor: const Color(0xFF00E676),
-                  child: u.photoUrl != null
-                      ? ClipOval(
-                    child: Image.network(u.photoUrl!,
-                        width: 100, height: 100, fit: BoxFit.cover),
-                  )
-                      : Text(
-                    u.username[0].toUpperCase(),
-                    style: const TextStyle(
-                      fontSize: 40,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
+                Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFF00E676), Color(0xFF00B0FF)],
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF00E676).withOpacity(0.4),
+                        blurRadius: 16,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  padding: const EdgeInsets.all(4),
+                  child: CircleAvatar(
+                    radius: 46,
+                    backgroundColor: const Color(0xFF0A0E0C),
+                    child: u.photoUrl != null
+                        ? ClipOval(
+                      child: Image.network(u.photoUrl!,
+                          width: 92, height: 92, fit: BoxFit.cover),
+                    )
+                        : Text(
+                      u.username[0].toUpperCase(),
+                      style: const TextStyle(
+                        fontSize: 40,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF00E676),
+                      ),
                     ),
                   ),
                 ),
@@ -42,11 +58,11 @@ class ProfileScreen extends StatelessWidget {
                   bottom: 0,
                   right: 0,
                   child: CircleAvatar(
-                    backgroundColor: Colors.black,
+                    backgroundColor: const Color(0xFF00E676),
                     radius: 18,
                     child: IconButton(
                       icon: const Icon(Icons.edit,
-                          color: Colors.white, size: 18),
+                          color: Colors.black, size: 18),
                       onPressed: () => _editProfile(context, user),
                     ),
                   ),
@@ -67,7 +83,7 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 24),
           Row(
             children: [
-              _statBox(context, '${snippets.snippets.length}', 'Créés',
+              _statBox(context, '${snippets.snippets.length}', 'Fragments',
                   Icons.code, const Color(0xFF00E676)),
               const SizedBox(width: 10),
               _statBox(context, '${snippets.favorites.length}', 'Favoris',
@@ -88,11 +104,14 @@ class ProfileScreen extends StatelessWidget {
             ...snippets.recentlyViewed.map((id) {
               final s = snippets.findById(id);
               if (s == null) return const SizedBox();
-              return ListTile(
-                leading: const Icon(Icons.code, color: Color(0xFF00E676)),
-                title: Text(s.title),
-                subtitle: Text(s.language),
-                trailing: Text(s.category),
+              return Card(
+                margin: const EdgeInsets.only(bottom: 8),
+                child: ListTile(
+                  leading: const Icon(Icons.code, color: Color(0xFF00E676)),
+                  title: Text(s.title),
+                  subtitle: Text(s.language),
+                  trailing: Text(s.category),
+                ),
               );
             }),
           const SizedBox(height: 24),
@@ -115,11 +134,14 @@ class ProfileScreen extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.12),
-          borderRadius: BorderRadius.circular(16),
+          gradient: LinearGradient(
+            colors: [color.withOpacity(0.18), color.withOpacity(0.06)],
+          ),
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(color: color.withOpacity(0.3)),
         ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon, color: color),
             const SizedBox(height: 8),

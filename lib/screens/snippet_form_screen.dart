@@ -98,10 +98,7 @@ class _SnippetFormScreenState extends State<SnippetFormScreen> {
           children: [
             TextFormField(
               controller: _title,
-              decoration: const InputDecoration(
-                labelText: 'Titre *',
-                border: OutlineInputBorder(),
-              ),
+              decoration: const InputDecoration(labelText: 'Titre *'),
               validator: (v) => (v == null || v.trim().isEmpty)
                   ? 'Le titre est obligatoire'
                   : null,
@@ -112,10 +109,7 @@ class _SnippetFormScreenState extends State<SnippetFormScreen> {
                 Expanded(
                   child: TextFormField(
                     controller: _language,
-                    decoration: const InputDecoration(
-                      labelText: 'Langage *',
-                      border: OutlineInputBorder(),
-                    ),
+                    decoration: const InputDecoration(labelText: 'Langage *'),
                     validator: (v) => (v == null || v.trim().isEmpty)
                         ? 'Langage requis'
                         : null,
@@ -125,10 +119,8 @@ class _SnippetFormScreenState extends State<SnippetFormScreen> {
                 Expanded(
                   child: TextFormField(
                     controller: _category,
-                    decoration: const InputDecoration(
-                      labelText: 'Catégorie *',
-                      border: OutlineInputBorder(),
-                    ),
+                    decoration:
+                    const InputDecoration(labelText: 'Catégorie *'),
                     validator: (v) => (v == null || v.trim().isEmpty)
                         ? 'Catégorie requise'
                         : null,
@@ -140,10 +132,7 @@ class _SnippetFormScreenState extends State<SnippetFormScreen> {
             TextFormField(
               controller: _description,
               maxLines: 2,
-              decoration: const InputDecoration(
-                labelText: 'Description',
-                border: OutlineInputBorder(),
-              ),
+              decoration: const InputDecoration(labelText: 'Description'),
             ),
             const SizedBox(height: 12),
             TextFormField(
@@ -152,7 +141,6 @@ class _SnippetFormScreenState extends State<SnippetFormScreen> {
               style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
               decoration: const InputDecoration(
                 labelText: 'Code *',
-                border: OutlineInputBorder(),
                 alignLabelWithHint: true,
               ),
               validator: (v) => (v == null || v.trim().isEmpty)
@@ -164,7 +152,6 @@ class _SnippetFormScreenState extends State<SnippetFormScreen> {
               controller: _tags,
               decoration: const InputDecoration(
                 labelText: 'Tags (séparés par des virgules)',
-                border: OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 20),

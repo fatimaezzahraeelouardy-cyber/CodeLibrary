@@ -4,10 +4,8 @@ import '../providers/snippet_provider.dart';
 import '../providers/theme_provider.dart';
 import '../providers/user_provider.dart';
 import '../widgets/stat_card.dart';
-import '../widgets/gradient_button.dart';
 import 'snippet_list_screen.dart';
 import 'favorites_screen.dart';
-import 'quiz_screen.dart';
 import 'profile_screen.dart';
 import 'settings_screen.dart';
 
@@ -62,14 +60,20 @@ class HomeScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          // Salutation
           Container(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 colors: [Color(0xFF00E676), Color(0xFF00B0FF)],
               ),
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF00E676).withOpacity(0.3),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
             ),
             child: Row(
               children: [
@@ -78,6 +82,7 @@ class HomeScreen extends StatelessWidget {
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
                         'Bonjour ${user.user?.username ?? "dev"}',
@@ -98,8 +103,6 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
-
-          // Stats
           Row(
             children: [
               StatCard(
@@ -125,8 +128,6 @@ class HomeScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 24),
-
-          // Langages
           _sectionTitle('🌐 Langages'),
           Wrap(
             spacing: 8,
@@ -145,8 +146,6 @@ class HomeScreen extends StatelessWidget {
                 .toList(),
           ),
           const SizedBox(height: 24),
-
-          // Catégories
           _sectionTitle('📂 Catégories'),
           Wrap(
             spacing: 8,
@@ -165,56 +164,71 @@ class HomeScreen extends StatelessWidget {
                 .toList(),
           ),
           const SizedBox(height: 24),
-
-          // Actions rapides
           _sectionTitle('⚡ Actions rapides'),
-          GridView.count(
-            crossAxisCount: 2,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            childAspectRatio: 1.4,
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
+          Column(
             children: [
-              _quickAction(
-                context,
-                icon: Icons.list,
-                label: 'Fragments',
-                color: const Color(0xFF00E676),
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const SnippetListScreen()),
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: _quickAction(
+                      context,
+                      icon: Icons.list,
+                      label: 'Fragments',
+                      color: const Color(0xFF00E676),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const SnippetListScreen()),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _quickAction(
+                      context,
+                      icon: Icons.star,
+                      label: 'Favoris',
+                      color: Colors.amber,
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const FavoritesScreen()),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              _quickAction(
-                context,
-                icon: Icons.star,
-                label: 'Favoris',
-                color: Colors.amber,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const FavoritesScreen()),
-                ),
-              ),
-              _quickAction(
-                context,
-                icon: Icons.quiz,
-                label: 'Quiz',
-                color: const Color(0xFF00B0FF),
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const QuizScreen()),
-                ),
-              ),
-              _quickAction(
-                context,
-                icon: Icons.person,
-                label: 'Profil',
-                color: const Color(0xFF9C27B0),
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const ProfileScreen()),
-                ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: _quickAction(
+                      context,
+                      icon: Icons.person,
+                      label: 'Profil',
+                      color: const Color(0xFF9C27B0),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const ProfileScreen()),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _quickAction(
+                      context,
+                      icon: Icons.settings,
+                      label: 'Paramètres',
+                      color: const Color(0xFF00B0FF),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const SettingsScreen()),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -231,29 +245,35 @@ class HomeScreen extends StatelessWidget {
     ),
   );
 
-  Widget _quickAction(BuildContext context,
-      {required IconData icon,
+  Widget _quickAction(
+      BuildContext context, {
+        required IconData icon,
         required String label,
         required Color color,
-        required VoidCallback onTap}) {
+        required VoidCallback onTap,
+      }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(20),
       child: Container(
+        height: 100,
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: color.withOpacity(0.12),
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(color: color.withOpacity(0.3)),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: color, size: 32),
+            Icon(icon, color: color, size: 30),
             const SizedBox(height: 8),
-            Text(label,
-                style: TextStyle(
-                    color: color, fontWeight: FontWeight.bold, fontSize: 14)),
+            Text(
+              label,
+              style: TextStyle(
+                  color: color, fontWeight: FontWeight.bold, fontSize: 14),
+            ),
           ],
         ),
       ),

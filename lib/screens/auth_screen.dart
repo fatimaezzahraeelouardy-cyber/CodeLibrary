@@ -53,13 +53,24 @@ class _AuthScreenState extends State<AuthScreen> {
               child: Form(
                 key: _formKey,
                 child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.code, size: 64, color: Color(0xFF00E676)),
-                    const SizedBox(height: 16),
+                    Container(
+                      padding: const EdgeInsets.all(18),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFF00E676), Color(0xFF00B0FF)],
+                        ),
+                        borderRadius: BorderRadius.circular(24),
+                      ),
+                      child: const Icon(Icons.code,
+                          size: 48, color: Colors.black),
+                    ),
+                    const SizedBox(height: 20),
                     const Text(
                       'CodeLibrary',
                       style: TextStyle(
-                        fontSize: 28,
+                        fontSize: 30,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
                       ),
@@ -107,7 +118,7 @@ class _AuthScreenState extends State<AuthScreen> {
                           ? 'Min 4 caractères'
                           : null,
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 28),
                     GradientButton(
                       label: _isLogin ? 'Se connecter' : 'Créer un compte',
                       icon: _isLogin ? Icons.login : Icons.person_add,

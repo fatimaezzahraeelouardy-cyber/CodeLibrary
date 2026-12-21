@@ -41,11 +41,4 @@ class UserProvider extends ChangeNotifier {
     if (photoUrl != null) _user!.photoUrl = photoUrl;
     notifyListeners();
   }
-
-  void addToHistory(String snippetId) {
-    _history.remove(snippetId);
-    _history.insert(0, snippetId);
-    if (_history.length > 20) _history.removeLast();
-    notifyListeners();
-  }
 }

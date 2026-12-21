@@ -67,17 +67,13 @@ class SyntaxHighlighter {
         ));
       } else if (m.group(4) != null) {
         final color = _wordColor(text);
-        result.add(TextSpan(
-          text: text,
-          style: TextStyle(color: color),
-        ));
+        result.add(TextSpan(text: text, style: TextStyle(color: color)));
       } else {
         result.add(TextSpan(
           text: text,
           style: const TextStyle(color: Color(0xFFD4D4D4)),
         ));
       }
-
       last = m.end;
     }
     if (last < line.length) {
